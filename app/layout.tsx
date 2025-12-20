@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,13 +23,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
-    </html>
-  );
+    return (
+        <html>
+            <body>
+                <nav className="h-16 text-black text-center flex justify-between px-12">
+                    <div className="font-bold my-auto">LOGO</div>
+
+                    {/* Prefetched when the link is hovered or enters the viewport */}
+                    <div className="flex gap-8 m-auto font-semibold">
+                        <Link className="hover:text-blue-400" href="/hotels">Hotels</Link>
+                        <Link className="hover:text-blue-400" href="/travels">Travels</Link>
+                        <Link className="hover:text-blue-400" href="/about-us">About Us</Link>
+                        <Link className="hover:text-blue-400" href="/contact">Contact</Link>
+                    </div>
+                    <button className="bg-blue-400 rounded w-36 h-10 my-auto cursor-pointer hover:text-white hover:bg-blue-300">
+                        Book Now
+                    </button>
+                </nav>
+                {children}
+            </body>
+        </html>
+    )
 }
